@@ -33,7 +33,7 @@ include(${KVASIR_ROOT}/cmake/util.cmake)
 
 # The drawing library and the e-paper driver are the sibling gfx checkout (GFX_ROOT), which brings mcufont along: the
 # encoder is a host tool that renders the TTF into a table at build time, the header-only decoder is what the target
-# compiles. gfx has no public remote, so there is no FetchContent fallback.
+# compiles. It is not fetched: GFX_ROOT must name a checkout.
 if(NOT GFX_ROOT)
     if(DEFINED ENV{GFX_ROOT})
         set(GFX_ROOT $ENV{GFX_ROOT})

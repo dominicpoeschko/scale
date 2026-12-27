@@ -3,10 +3,8 @@ name: CI
 # The host build's tests (host/: every screen rendered to a BMP and its layout checked, the static_asserts of
 # Filters.hpp, Scale.hpp and Telemetry.hpp, a UART recording replayed through the firmware's Controller), with gcc and
 # clang. host/CMakeLists.txt fetches kvasir_devices and the Kvasir SDK headers (their masters) when they are not next to
-# this checkout; mcufont's encoder renders the faces at build time (freetype, the Hack and Noto fonts of cmake/fonts.cmake).
-#
-# gfx has no remote yet: until this job checks it out (and passes -DGFX_ROOT), the configure step stops with "scale's
-# host build needs gfx".
+# this checkout; gfx it wants next to it, so the job clones it there. mcufont's encoder renders the faces at build time
+# (freetype, the Hack and Noto fonts of cmake/fonts.cmake).
 
 on:
     push:
@@ -38,6 +36,9 @@ jobs:
 
             - name: Checkout repository
               uses: actions/checkout@v7
+
+            - name: Clone gfx next to it
+              run: git clone --quiet --depth 1 https://github.com/dominicpoeschko/gfx.git ../gfx
 
             # Release with its asserts (-O3, no NDEBUG: the firmware keeps its assert()s), mcufont's encoder
             # (cmake_helpers) without LTO and -march=native - host/CMakeLists.txt's default, spelled out

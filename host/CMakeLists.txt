@@ -44,7 +44,7 @@ if(NOT GFX_ROOT)
         get_filename_component(GFX_ROOT "${root}/../gfx" ABSOLUTE)
     endif()
 endif()
-# gfx has no remote yet, so a lone checkout cannot fetch it: GFX_ROOT must name a checkout
+# gfx is not fetched: GFX_ROOT must name a checkout
 if(NOT EXISTS ${GFX_ROOT}/CMakeLists.txt)
     message(FATAL_ERROR "scale's host build needs gfx: no checkout at '${GFX_ROOT}' (GFX_ROOT, or gfx next to scale)")
 endif()
