@@ -1,0 +1,9 @@
+{
+  "read": "2026-12-23, from the running scale (sanitize b7e164f4), before the new calibration",
+  "grams_per_count": [
+    0.0429819,
+    0.0451001,
+    0.0433252,
+    0.0436086
+  ]
+}

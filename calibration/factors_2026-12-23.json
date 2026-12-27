@@ -1,0 +1,20 @@
+{
+  "measured": "2026-12-23, upright, all four feet firm, two series of 11 loads (200 g, 500 g, 1 kg; middle and corners)",
+  "grams_per_count": [
+    0.043151136,
+    0.043837208,
+    0.045425729,
+    0.042719135
+  ],
+  "largest_error_g": {
+    "up to 500 g": 1.52,
+    "1 kg": 1.52
+  },
+  "single_cell_factors_upside_down": [
+    0.043393291,
+    0.043146064,
+    0.044933467,
+    0.042835668
+  ],
+  "raw_data": "session.jsonl"
+}

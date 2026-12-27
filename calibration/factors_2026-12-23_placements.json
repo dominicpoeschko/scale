@@ -1,0 +1,22 @@
+{
+  "measured": "2026-12-23, upright: every load of 10 placements of the scale (two platform series, check, three times runs), a gain of its own per placement in the fit, their mean set to 1",
+  "grams_per_count": [
+    0.04321646,
+    0.04391112,
+    0.04542512,
+    0.04283195
+  ],
+  "goes_with": "cellCurve -5.0e-6 g per square gram in src/Scale.hpp (firmware from 2026-12-23 18:45 on); not for older firmware",
+  "spread": "a placement reads up to 0.4 % off: 500 g in the middle -1.7 .. +1.4 g; -2.7 g where the zero still wandered",
+  "fitted_curve": "-4.4e-6 (-4.8e-6 with the 1 kg weight left free, which came out 0.5 g off)",
+  "replaces": {
+    "grams_per_count": [
+      0.043274912,
+      0.043949573,
+      0.045509113,
+      0.042873245
+    ],
+    "why": "from two placements only"
+  },
+  "raw_data": "session.jsonl, runs_2026-12-23_*/"
+}

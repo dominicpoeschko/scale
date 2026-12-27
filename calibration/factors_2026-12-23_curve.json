@@ -1,0 +1,17 @@
+{
+  "measured": "2026-12-23, upright, all four feet firm: two series of 11 loads (200 g, 500 g, 1 kg; middle and corners) and 11 times 500 g in the middle from the five runs",
+  "grams_per_count": [
+    0.043274912,
+    0.043949573,
+    0.045509113,
+    0.042873245
+  ],
+  "goes_with": "cellCurve -5.0e-6 g per square gram in src/Scale.hpp (firmware from 2026-12-23 18:45 on); not for older firmware",
+  "largest_error_g": {
+    "platform series": 1.14,
+    "500 g runs": 0.61,
+    "500 g runs, mean": -0.37
+  },
+  "replaces": "factors_2026-12-23.json (straight cells)",
+  "raw_data": "session.jsonl, runs_2026-12-23_1643/"
+}

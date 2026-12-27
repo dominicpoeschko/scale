@@ -1,0 +1,56 @@
+name: CI
+
+# The host build's tests (host/: every screen rendered to a BMP and its layout checked, the static_asserts of
+# Filters.hpp, Scale.hpp and Telemetry.hpp, a UART recording replayed through the firmware's Controller), with gcc and
+# clang. host/CMakeLists.txt fetches kvasir_devices and the Kvasir SDK headers (their masters) when they are not next to
+# this checkout; mcufont's encoder renders the faces at build time (freetype, the Hack and Noto fonts of cmake/fonts.cmake).
+#
+# gfx has no remote yet: until this job checks it out (and passes -DGFX_ROOT), the configure step stops with "scale's
+# host build needs gfx".
+
+on:
+    push:
+        branches:
+            - master
+    pull_request:
+        branches:
+            - master
+    workflow_dispatch:
+
+jobs:
+    test:
+        name: ${{ matrix.compiler.cc }}
+        runs-on: ubuntu-latest
+        container:
+            image: archlinux:latest
+        strategy:
+            fail-fast: false
+            matrix:
+                compiler:
+                    - {cc: gcc, cxx: g++}
+                    - {cc: clang, cxx: clang++}
+
+        steps:
+            - name: Set up C++ environment
+              run: |
+                pacman -Syu --noconfirm --disable-download-timeout
+                pacman -S --noconfirm --disable-download-timeout git cmake ninja base-devel python freetype2 ttf-hack noto-fonts ${{ matrix.compiler.cc == 'clang' && 'clang' || '' }}
+
+            - name: Checkout repository
+              uses: actions/checkout@v7
+
+            # Release with its asserts (-O3, no NDEBUG: the firmware keeps its assert()s), mcufont's encoder
+            # (cmake_helpers) without LTO and -march=native - host/CMakeLists.txt's default, spelled out
+            - name: Configure CMake
+              run: >
+                cmake -S host -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O3
+                -DUSE_NDEBUG=OFF -DUSE_LTO=OFF -DUSE_NATIVE_FLAG=OFF
+              env:
+                CC: ${{ matrix.compiler.cc }}
+                CXX: ${{ matrix.compiler.cxx }}
+
+            - name: Build tests
+              run: cmake --build build/host -j"$(nproc)"
+
+            - name: Run tests
+              run: ctest --test-dir build/host --output-on-failure -j"$(nproc)"
