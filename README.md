@@ -19,7 +19,8 @@ The load cells are 4-wire full bridges (connector pin 1 excitation, pins 2/3 the
 output through a 10 k / 10 nF filter, pin 4 the return). Excitation, AVDD and REFIN1+ are
 all the same 2.94 V (LT3045), and the return is REFIN1- switched by the ADC's PDSW, so the
 measurement is ratiometric. The ADC runs its four channels in sequence with the post
-filter at 16.67 SPS, gain 8. The board is `old/234_scale` (KiCad).
+filter at 16.67 SPS, gain 8. The board is
+[scale_hw](https://github.com/dominicpoeschko/scale_hw) (KiCad).
 
 ## Using it
 
@@ -119,3 +120,7 @@ The drivers are shared: the AD7124 is `kvasir_devices/src/kvasir/Devices/SPI/chi
 (on the chip-description engine over the queued SERCOM SPI master since 2026-09-26), the panel
 `kvasir_devices/src/kvasir/Devices/Display/Ssd1680.hpp` (in gfx until the same day). The SDK-free headers carry their tests as
 `static_assert`s, so they are checked by every build, host and target.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
