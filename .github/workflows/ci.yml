@@ -2,7 +2,7 @@ name: CI
 
 # The host build's tests (host/: every screen rendered to a BMP and its layout checked, the static_asserts of
 # Filters.hpp, Scale.hpp and Telemetry.hpp, a UART recording replayed through the firmware's Controller), with gcc and
-# clang. host/CMakeLists.txt fetches kvasir_devices and the Kvasir SDK headers (their masters) when they are not next to
+# clang; a warning fails the build, mcufont's encoder included. host/CMakeLists.txt fetches kvasir_devices and the Kvasir SDK headers (their masters) when they are not next to
 # this checkout; gfx it wants next to it, so the job clones it there. mcufont's encoder renders the faces at build time
 # (freetype, the Hack and Noto fonts of cmake/fonts.cmake).
 
@@ -45,7 +45,7 @@ jobs:
             - name: Configure CMake
               run: >
                 cmake -S host -B build/host -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE=-O3
-                -DUSE_NDEBUG=OFF -DUSE_LTO=OFF -DUSE_NATIVE_FLAG=OFF
+                -DUSE_NDEBUG=OFF -DUSE_LTO=OFF -DUSE_NATIVE_FLAG=OFF -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
               env:
                 CC: ${{ matrix.compiler.cc }}
                 CXX: ${{ matrix.compiler.cxx }}
